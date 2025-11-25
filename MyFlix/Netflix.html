@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MyFlix — Watch Everything</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Netflix.css">
+</head>
+<body>
+  <!-- dynamic blurred background layer -->
+  <div id="pageBg" class="page-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="left">
+      <a href="#" class="logo">MyFlix</a>
+      <nav class="nav">
+        <ul>
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#">TV Shows</a></li>
+          <li><a href="#">Movies</a></li>
+          <li><a href="#">New & Popular</a></li>
+          <li><a href="#">My List</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="center-search">
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Search movies, TV shows, anime..." />
+        <button id="searchBtn" aria-label="Search">🔍</button>
+      </div>
+    </div>
+
+    <div class="right">
+      <button class="kids-btn" onclick="window.location.href='kids.html'">Kids</button>
+      <button class="signin">Sign In</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero slider -->
+    <section class="hero" id="hero">
+      <div class="hero-slider" id="heroSlider"></div>
+      <div class="hero-gradient"></div>
+
+      <!-- hero left/right controls -->
+      <button class="hero-nav hero-left" id="heroPrev" aria-label="Previous">◀</button>
+      <button class="hero-nav hero-right" id="heroNext" aria-label="Next">▶</button>
+    </section>
+
+    <!-- Search results row (hidden until search) -->
+    <section class="row search-results" id="searchResults" style="display:none;">
+      <h2>🔎 Search Results</h2>
+      <button class="scroll-btn left">◀</button>
+      <div class="row-cards"></div>
+      <button class="scroll-btn right">▶</button>
+    </section>
+
+    <!-- Rows -->
+    <section class="rows">
+      <div class="row" data-endpoint="/trending/all/week?">
+        <h2>🔥 Trending Now</h2>
+        <button class="scroll-btn left">◀</button>
+        <div class="row-cards"></div>
+        <button class="scroll-btn right">▶</button>
+      </div>
+
+      <div class="row" data-endpoint="/movie/top_rated?">
+        <h2>⭐ Top Rated Movies</h2>
+        <button class="scroll-btn left">◀</button>
+        <div class="row-cards"></div>
+        <button class="scroll-btn right">▶</button>
+      </div>
+
+      <div class="row" data-endpoint="/discover/tv?with_genres=16&">
+        <h2>🎌 Popular Anime</h2>
+        <button class="scroll-btn left">◀</button>
+        <div class="row-cards anime"></div>
+        <button class="scroll-btn right">▶</button>
+      </div>
+
+      <!-- 5 extra categories -->
+      <div class="row" data-endpoint="/discover/movie?with_genres=28&">
+        <h2>💥 Action</h2>
+        <button class="scroll-btn left">◀</button>
+        <div class="row-cards"></div>
+        <button class="scroll-btn right">▶</button>
+      </div>
+
+      <div class="row" data-endpoint="/discover/movie?with_genres=35&">
+        <h2>😂 Comedy</h2>
+        <button class="scroll-btn left">◀</button>
+        <div class="row-cards"></div>
+        <button class="scroll-btn right">▶</button>
+      </div>
+
+      <div class="row" data-endpoint="/discover/movie?with_genres=27&">
+        <h2>😱 Horror</h2>
+        <button class="scroll-btn left">◀</button>
+        <div class="row-cards"></div>
+        <button class="scroll-btn right">▶</button>
+      </div>
+
+      <div class="row" data-endpoint="/discover/movie?with_genres=10749&">
+        <h2>💖 Romance</h2>
+        <button class="scroll-btn left">◀</button>
+        <div class="row-cards"></div>
+        <button class="scroll-btn right">▶</button>
+      </div>
+
+      <div class="row" data-endpoint="/discover/movie?with_genres=878&">
+        <h2>🚀 Sci-Fi</h2>
+        <button class="scroll-btn left">◀</button>
+        <div class="row-cards"></div>
+        <button class="scroll-btn right">▶</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="col about">
+        <h3>About MyFlix</h3>
+        <p>MyFlix is a demo streaming catalog — anime & movies curated for fans. Built with TMDB data for learning and prototyping.</p>
+      </div>
+
+      <div class="col links">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#">Browse</a></li>
+          <li><a href="#">Genres</a></li>
+          <li><a href="#">Top Picks</a></li>
+          <li><a href="#">New & Popular</a></li>
+        </ul>
+      </div>
+
+      <div class="col help">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Account</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+
+      <div class="col social">
+        <h4>Follow</h4>
+        <div class="social-icons">
+          <a href="#" aria-label="Twitter">🐦</a>
+          <a href="#" aria-label="Instagram">📸</a>
+          <a href="#" aria-label="YouTube">▶️</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> MyFlix — A demo project. Not affiliated with Crunchyroll or HBO.</p>
+    </div>
+  </footer>
+
+  <!-- NOTE: Trailer now redirects to YouTube in new tab. Keeping modal removed by choice. -->
+  <script src="Netflix.js"></script>
+</body>
+</html>

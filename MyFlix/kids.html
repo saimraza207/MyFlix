@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MyFlix Kids — Fun & Safe</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="kids.css">
+</head>
+<body>
+    <div class="cloud one"></div>
+    <div class="cloud two"></div>
+    <div class="cloud three"></div>
+
+  <header class="kids-header">
+    <div class="kids-left">
+      <a href="Netflix.html" class="logo">MyFlix</a>
+      <nav class="kids-nav">
+        <ul>
+          <li><a href="Netflix.html">Home</a></li>
+          <li><a href="kids.html" class="active">Kids</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="kids-right">
+      <button class="back-home" onclick="location.href='Netflix.html'">← Back</button>
+    </div>
+  </header>
+
+  <main class="kids-main">
+    <!-- Cartoon-style header/hero for kids -->
+    <section class="kids-hero">
+      <div class="kids-hero-inner">
+        <h1>Kids Corner</h1>
+        <p>Safe, family-friendly movies and shows — handpicked for little viewers.</p>
+      </div>
+    </section>
+
+    <!-- Rows -->
+    <section class="kids-rows">
+
+      <div class="kids-row" data-endpoint="/discover/movie?with_genres=10751&sort_by=popularity.desc&">
+        <h2>🌟 Family Favorites</h2>
+        <button class="kids-scroll left">◀</button>
+        <div class="kids-cards"></div>
+        <button class="kids-scroll right">▶</button>
+      </div>
+
+      <div class="kids-row" data-endpoint="/discover/movie?with_genres=16&sort_by=popularity.desc&">
+        <h2>🎨 Animated Adventures</h2>
+        <button class="kids-scroll left">◀</button>
+        <div class="kids-cards"></div>
+        <button class="kids-scroll right">▶</button>
+      </div>
+
+      <div class="kids-row" data-endpoint="/discover/tv?with_genres=16&sort_by=popularity.desc&">
+        <h2>📺 Kids TV Shows</h2>
+        <button class="kids-scroll left">◀</button>
+        <div class="kids-cards"></div>
+        <button class="kids-scroll right">▶</button>
+      </div>
+
+      <div class="kids-row" data-endpoint="/discover/movie?with_genres=10751&sort_by=popularity.desc&">
+        <h2>🐾 Animal Stories</h2>
+        <button class="kids-scroll left">◀</button>
+        <div class="kids-cards animal"></div>
+        <button class="kids-scroll right">▶</button>
+      </div>
+
+      <div class="kids-row" data-endpoint="/discover/movie?with_genres=16&sort_by=popularity.desc&">
+        <h2>🏰 Magical & Disney-like Picks</h2>
+        <button class="kids-scroll left">◀</button>
+        <div class="kids-cards disney"></div>
+        <button class="kids-scroll right">▶</button>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="kids-footer">
+    <div class="kids-footer-inner">
+      <div class="kcol">
+        <h4>MyFlix Kids</h4>
+        <p>Bright, safe entertainment for kids. Parents: preview before sharing with very young children.</p>
+      </div>
+      <div class="kcol">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#">Family</a></li>
+          <li><a href="#">Animation</a></li>
+          <li><a href="#">TV Shows</a></li>
+        </ul>
+      </div>
+      <div class="kcol">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Privacy</a></li>
+        </ul>
+      </div>
+      <div class="kcol">
+        <h4>Follow</h4>
+        <div class="kids-social">🐦 📸 ▶️</div>
+      </div>
+    </div>
+
+    <div class="kids-footer-bottom">
+      <p>© <span id="kidsYear"></span> MyFlix — Kids corner (demo)</p>
+    </div>
+  </footer>
+
+  <script src="kids.js"></script>
+</body>
+</html>

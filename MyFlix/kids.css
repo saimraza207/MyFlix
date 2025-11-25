@@ -1,0 +1,177 @@
+/* kids.css — corrected, animated clouds, and horizontal rows fixed */
+
+/* ---------- Root colors & base ---------- */
+:root{
+  --sky: #b6e6ff;
+  --sun: #ffcc33;
+  --cloud: #ffffff;
+  --text: #123;
+  --accent: #ff8a00;
+  --card-bg: #ffffff;
+  --max-width: 1200px;
+  --gap: 12px;
+  font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+}
+
+*{ box-sizing: border-box; margin:0; padding:0; }
+
+/* ---------- Page background ---------- */
+body{
+  min-height:100vh;
+  background: linear-gradient(to bottom, #b6e6ff 0%, #a3dcff 60%, #8fd2ff 100%);
+  color:var(--text);
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* subtle skyline at bottom (non-fixed so footer not overlapped) */
+body::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height:180px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(173,216,230,0.35) 60%, rgba(163,224,255,1) 100%),
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240"><g fill="%23a3e0ff"><rect x="0" y="120" width="120" height="120" rx="8"/><rect x="140" y="80" width="90" height="160" rx="8"/><rect x="260" y="100" width="120" height="140" rx="8"/><rect x="420" y="50" width="80" height="190" rx="8"/><rect x="520" y="100" width="140" height="140" rx="8"/><rect x="700" y="70" width="100" height="170" rx="8"/><rect x="840" y="110" width="120" height="130" rx="8"/></g><g fill="%23fff"><circle cx="60" cy="40" r="20"/><circle cx="220" cy="50" r="16"/><circle cx="320" cy="30" r="18"/></g></svg>') bottom center / cover no-repeat;
+  z-index:0;
+  pointer-events:none;
+  opacity:0.95;
+}
+
+/* ---------- Animated clouds (place cloud divs inside body) ---------- */
+.cloud{ position: absolute; background:var(--cloud); border-radius:999px; z-index:1; opacity:0.95; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.06)); }
+
+/* cloud shapes */
+.cloud::before, .cloud::after{ content:""; position:absolute; background:var(--cloud); border-radius:999px; }
+.cloud.one{ width:170px; height:60px; top:60px; left:-240px; animation:cloudMove 80s linear infinite; }
+.cloud.one::before{ width:90px; height:70px; left:40px; top:-28px; }
+.cloud.one::after{ width:110px; height:90px; left:90px; top:-36px; }
+
+.cloud.two{ width:130px; height:48px; top:150px; left:-200px; animation:cloudMove 100s linear infinite; }
+.cloud.two::before{ width:70px; height:70px; left:36px; top:-16px; }
+.cloud.two::after{ width:88px; height:78px; left:76px; top:-26px; }
+
+.cloud.three{ width:210px; height:80px; top:220px; left:-300px; animation:cloudMove 120s linear infinite; }
+.cloud.three::before{ width:100px; height:100px; left:70px; top:-28px; }
+.cloud.three::after{ width:120px; height:100px; left:110px; top:-36px; }
+
+@keyframes cloudMove {
+  from { transform: translateX(0); }
+  to   { transform: translateX(140vw); }
+}
+
+/* ---------- Header (kids page uses .kids-header) ---------- */
+.kids-header{
+  position: sticky;
+  top: 0;
+  z-index: 1002; /* high so clouds/sky don't cover it */
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 18px;
+  background: rgba(255,255,255,0.95);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+/* header left block */
+.kids-left{ display:flex; gap:14px; align-items:center; }
+.kids-left .logo{ color: #ff7a00; font-weight:900; font-size:1.4rem; text-decoration:none; }
+.kids-nav ul{ display:flex; gap:12px; list-style:none; margin:0; padding:0; align-items:center; }
+.kids-nav a{ color:#123; text-decoration:none; padding:6px 10px; border-radius:8px; font-weight:600; }
+.kids-nav a.active, .kids-nav a:hover{ background: rgba(19,64,84,0.06); }
+
+/* header right */
+.kids-right .back-home{ background:var(--accent); border:none; color:#123; padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:700; }
+
+/* ---------- Main content ---------- */
+/* ensure enough top space so header doesn't overlap */
+.kids-main{ padding:108px 18px 40px; position:relative; z-index:2; max-width:var(--max-width); margin:0 auto; }
+
+/* each row */
+.kids-row{ margin: 20px 0; position:relative; }
+.kids-row h2{ margin:0 0 10px; color:var(--accent); font-size:1.05rem; display:flex; align-items:center; gap:10px; }
+
+/* horizontal scrolling container — FIXED: no wrap, flex layout */
+.kids-cards{
+  display:flex;
+  gap:var(--gap);
+  overflow-x:auto;
+  flex-wrap:nowrap;         /* important: prevent wrapping into columns */
+  padding:10px 6px;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+  align-items:flex-start;   /* ensure cards align to top */
+}
+
+/* remove default scrollbar background on some browsers (optional) */
+.kids-cards::-webkit-scrollbar{ height:10px; }
+.kids-cards::-webkit-scrollbar-thumb{ background: rgba(0,0,0,0.06); border-radius:8px; }
+
+/* ---------- Card styles (matches HTML class .kids-card) ---------- */
+.kids-card{
+  flex: 0 0 150px;          /* crucial: stay single row, fixed width */
+  min-width:150px;
+  width:150px;
+  background:var(--card-bg);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow: 0 8px 18px rgba(19,64,84,0.06);
+  transition: transform .18s ease, box-shadow .18s ease;
+  cursor:pointer;
+}
+
+.kids-card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+}
+
+.kc-info{ padding:8px 10px; text-align:center; }
+.kc-info h4{ margin:0; font-size:0.95rem; color:#123; }
+.kc-info p{ margin:6px 0 0; font-size:0.82rem; color:#376; }
+
+/* card hover */
+.kids-card:hover{ transform: translateY(-8px); box-shadow: 0 18px 40px rgba(0,0,0,0.08); }
+
+/* card actions */
+.kc-actions{ display:flex; gap:8px; justify-content:center; padding:10px; }
+.kids-btn{ border:none; padding:6px 9px; border-radius:999px; font-weight:700; font-size:0.85rem; cursor:pointer; }
+.kids-btn.watch{ background:#ffd24d; color:#123; }
+.kids-btn.trailer{ background:#ffd9a8; color:#123; }
+
+/* ---------- Scroll arrows for rows (outside posters) ---------- */
+.kids-scroll{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:40px; height:40px; border-radius:10px; border:none; background:#fff; box-shadow: 0 8px 20px rgba(0,0,0,0.08); cursor:pointer;
+  z-index:5;
+}
+.kids-scroll.left{ left:-18px; }
+.kids-scroll.right{ right:-18px; }
+
+/* ---------- Footer (light sky themed) ---------- */
+.kids-footer{
+  position:relative;
+  z-index: 4; /* above skyline pseudo-element */
+  background: linear-gradient(180deg, #c5f4ff 0%, #a4e8ff 60%, #90d7ff 100%);
+  padding: 28px 18px;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+.kids-footer-inner{ display:flex; flex-wrap:wrap; gap:18px; justify-content:center; max-width:1100px; margin:0 auto 8px; text-align:center; }
+.kcol{ flex:1 1 200px; min-width:160px; }
+.kcol h4{ color:#0a4055; margin-bottom:8px; font-weight:700; }
+.kcol p, .kcol a{ color:#064b58; text-decoration:none; font-size:0.95rem; }
+
+.kids-footer-bottom{ text-align:center; color:#064b58; font-weight:500; opacity:0.95; margin-top:8px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width:760px){
+  .kids-main{ padding-top:98px; padding-left:12px; padding-right:12px; }
+  .kids-card{ flex: 0 0 140px; min-width:140px; width:140px; }
+  .kids-card img{ height:180px; }
+  .kids-scroll.left{ left:6px; }
+  .kids-scroll.right{ right:6px; }
+}
